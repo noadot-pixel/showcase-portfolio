@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" data-title-key="p.title" data-title-ko="Showcase 프로젝트 발표 자료">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Showcase 프로젝트 발표 자료</title>
+<meta name="description" content="Showcase — Spring Boot MVC community web service portfolio">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/messages.js"></script>
+<script src="../assets/i18n.js" defer></script>
+</head>
+<body>
+<div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+    <button type="button" class="lang-btn" data-lang="en">English</button>
+</div>
+<nav class="toc">
+  <a href="../"><span data-i18n="p.back">← 포트폴리오 허브</span></a>
+  <a href="#overview"><span data-i18n="toc.overview">개요</span></a><a href="#stack"><span data-i18n="toc.stack">기술 스택</span></a><a href="#architecture"><span data-i18n="toc.arch">아키텍처</span></a><a href="#erd"><span data-i18n="toc.erd">DB 설계</span></a>
+  <a href="#features"><span data-i18n="toc.features">핵심 기능</span></a><a href="#security"><span data-i18n="toc.security">보안 설계</span></a><a href="#testing"><span data-i18n="toc.test">테스트</span></a><a href="#ops"><span data-i18n="toc.ops">운영</span></a><a href="#trouble"><span data-i18n="toc.trouble">트러블슈팅</span></a><a href="#ai"><span data-i18n="toc.ai">AI 활용</span></a>
+</nav>
+<main class="pres">
+<header class="hero" style="padding:28px 0 4px"><h1 style="margin:0;color:var(--navy);font-size:2rem">Showcase</h1><p style="color:var(--muted);margin:.3rem 0 0"><span data-i18n="p.title">Showcase 프로젝트 발표 자료</span></p></header>
+
+<section class="slide" id="overview"><h2><span data-i18n="o.title">프로젝트 개요</span></h2>
+  <div class="grid2">
+    <div class="box"><h3><span data-i18n="o.bg.h">💡 개발 배경</span></h3><p><span data-i18n="o.bg.p">직접 만든 사이트·크롬 확장 프로그램·도구를 소개할 곳이 필요했습니다. 소개 글, 스크린샷, GitHub·웹 스토어 링크를 한 페이지에 모아 링크 하나로 보여 주는 서비스를 만들기로 했습니다.</span></p></div>
+    <div class="box"><h3><span data-i18n="o.goal.h">🎯 개발 목적</span></h3><p><span data-i18n="o.goal.p">Java·Spring Boot를 배우는 단계에서 데모가 아니라 <b>실제로 운영하는 서비스</b>를 MVC 패턴으로 끝까지 만들어 보는 것. 인증, 입력 검증, 보안, 테스트, 배포, 백업까지 운영에 필요한 일을 모두 경험하는 것이 목표입니다.</span></p></div>
+    <div class="box"><h3><span data-i18n="o.team.h">👥 구성 / 기간</span></h3><p><span data-i18n="o.team.p">1인 개발(AI 페어 프로그래밍) · 2026-12-18 ~ 12-22, 이후에도 계속 운영·개선 중</span></p></div>
+  </div>
+  <div class="stat" style="margin-top:16px">
+    <div><b>74</b><span><span data-i18n="o.stat.files">Java 파일</span></span></div><div><b>4,470</b><span><span data-i18n="o.stat.lines">Java 코드 줄</span></span></div><div><b>127</b><span><span data-i18n="o.stat.tests">자동 테스트</span></span></div><div><b>4</b><span><span data-i18n="o.stat.mig">DB 마이그레이션</span></span></div><div><b>3</b><span><span data-i18n="o.stat.lang">화면 언어</span></span></div>
+  </div>
+  <h3><span data-i18n="o.shots">실제 화면</span></h3>
+  <div class="shots">
+    <figure><img src="../assets/img/home.png" alt="Showcase home" loading="lazy"><figcaption><span data-i18n="o.shot1">홈 (한국어)</span></figcaption></figure>
+    <figure><img src="../assets/img/home-en.png" alt="Showcase home (English)" loading="lazy"><figcaption><span data-i18n="o.shot2">홈 (영어)</span></figcaption></figure>
+    <figure><img src="../assets/img/list-ja.png" alt="Showcase project list (Japanese)" loading="lazy"><figcaption><span data-i18n="o.shot3">프로젝트 목록 (일본어)</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" id="stack"><h2><span data-i18n="s.title">기술 스택</span></h2>
+  <div class="grid2">
+    <div class="box"><h3><span data-i18n="s.be">⚙️ 백엔드</span></h3><p>Java 17 · Spring Boot 3.3 · Spring Security 6 (BCrypt · CSRF · OAuth2 Client) · MyBatis · Caffeine · commonmark</p></div>
+    <div class="box"><h3><span data-i18n="s.fe">🖥️ 화면</span></h3><p><span data-i18n="s.fe.p">Thymeleaf 서버 렌더링, 순수 CSS·JavaScript(프레임워크 없음), 인라인 스크립트 없는 CSP</span></p></div>
+    <div class="box"><h3><span data-i18n="s.db">🗄️ 데이터베이스</span></h3><p><span data-i18n="s.db.p">MySQL 8.4 (Docker) · Flyway로 테이블 변경 이력을 파일로 관리 · 테스트는 H2(MySQL 호환 모드)</span></p></div>
+    <div class="box"><h3><span data-i18n="s.ops">🛠️ 운영·도구</span></h3><p><span data-i18n="s.ops.p">Docker Compose · Cloudflare Tunnel(서버 포트를 밖에 열지 않음) · 백업 스크립트 · Maven · JUnit 5 / MockMvc</span></p></div>
+  </div>
+</section>
+
+<section class="slide" id="architecture"><h2><span data-i18n="a.title">시스템 아키텍처</span></h2>
+  <div class="flow"><span class="n">Browser</span><span class="a">→</span><span class="n">Cloudflare Tunnel</span><span class="a">→</span><span class="n">Spring Security</span><span class="a">→</span><span class="n">Controller</span><span class="a">→</span><span class="n">Service</span><span class="a">→</span><span class="n">Mapper (MyBatis)</span><span class="a">→</span><span class="n">MySQL</span></div>
+  <p><span data-i18n="a.mvc">MVC 계층: Controller는 주소와 화면만, 업무 규칙과 권한은 Service, SQL은 Mapper(DAO)에 둡니다. 계층을 건너뛰지 않습니다.</span></p>
+  <h3><span data-i18n="a.chains.h">보안 필터 체인 2개</span></h3>
+  <table class="t"><tr><th></th><th>Web (<code>@Order(2)</code>)</th><th>API (<code>/api/v1/**</code>, <code>@Order(1)</code>)</th></tr>
+  <tr><td>Auth</td><td>Session · form / Google / GitHub</td><td>Bearer token (<code>sc_…</code>)</td></tr>
+  <tr><td>CSRF</td><td>ON</td><td>OFF (stateless)</td></tr>
+  <tr><td>Session</td><td>Yes</td><td>None</td></tr>
+  <tr><td>Rate limit</td><td>Login / sign-up throttle</td><td>60 req/min per token · bad-token IP block</td></tr></table>
+  <p><span data-i18n="a.chains.p">같은 앱 안에 성격이 다른 두 체인을 분리했습니다. 사람이 쓰는 웹(<code>@Order(2)</code>)은 세션 + CSRF, 외부 AI가 쓰는 <code>/api/v1/**</code>(<code>@Order(1)</code>)는 세션도 CSRF도 없이 Bearer 토큰만 봅니다.</span></p>
+  <h3><span data-i18n="a.social.h">소셜 로그인 흐름</span></h3>
+  <div class="flow"><span class="n">/oauth2/authorization/{google|github}</span><span class="a">→</span><span class="n">Provider</span><span class="a">→</span><span class="n">/login/oauth2/code/…</span><span class="a">→</span><span class="n">SocialLoginSuccessHandler</span><span class="a">→</span><span class="n">login · sign-up · link</span></div>
+  <p><span data-i18n="a.social.p">Google/GitHub 모두 서버 방식(authorization code + PKCE)입니다. 돌아온 뒤에는 제공자가 준 <b>계정 고유 번호 하나</b>만 믿고, 이미 연결된 번호면 로그인 → 처음이면 가입 화면 → 로그인한 본인이 시작한 연결이면 그 계정에 붙입니다.</span></p>
+</section>
+
+<section class="slide" id="erd"><h2><span data-i18n="d.title">DB 설계 (ERD)</span></h2><p><span data-i18n="d.p">8개 테이블. <code>members</code>를 지우면 연결된 글·댓글·좋아요·토큰이 함께 지워지도록(<code>ON DELETE CASCADE</code>) 했습니다. 목록 정렬을 빠르게 하려고 좋아요·댓글 수는 <code>projects</code>에 복사해 둡니다.</span></p><div class="erd"><div class="tb"><h4>members</h4><ul><li class="pk">id</li><li class="">username (UQ)</li><li class="">password_hash</li><li class="">nickname</li><li class="">bio, github_url, website_url</li><li class="">role</li><li class="">google_sub (UQ)</li><li class="">github_id (UQ)</li><li class="">password_set</li><li class="">created_at, updated_at</li></ul></div><div class="tb"><h4>projects</h4><ul><li class="pk">id</li><li class="fk">member_id</li><li class="">title, summary</li><li class="">category, status</li><li class="">tech_stack</li><li class="">body (Markdown)</li><li class="">thumbnail</li><li class="">view_count, like_count, comment_count</li><li class="">published, source (WEB/API)</li><li class="">created_at, updated_at</li></ul></div><div class="tb"><h4>project_links</h4><ul><li class="pk">id</li><li class="fk">project_id</li><li class="">link_type</li><li class="">label, url</li><li class="">sort_order</li></ul></div><div class="tb"><h4>project_likes</h4><ul><li class="pk">project_id + member_id</li><li class="fk">project_id</li><li class="fk">member_id</li><li class="">created_at</li></ul></div><div class="tb"><h4>comments</h4><ul><li class="pk">id</li><li class="fk">project_id</li><li class="fk">member_id</li><li class="">content</li><li class="">created_at</li></ul></div><div class="tb"><h4>notices</h4><ul><li class="pk">id</li><li class="fk">member_id</li><li class="">title, body</li><li class="">pinned</li><li class="">created_at, updated_at</li></ul></div><div class="tb"><h4>api_tokens</h4><ul><li class="pk">id</li><li class="fk">member_id</li><li class="">name</li><li class="">token_hash (UQ, SHA-256)</li><li class="">token_prefix</li><li class="">scope (READ/WRITE)</li><li class="">require_approval</li><li class="">expires_at, revoked_at</li><li class="">last_used_at, created_at</li></ul></div><div class="tb"><h4>api_audit</h4><ul><li class="pk">id</li><li class="fk">token_id</li><li class="">member_id</li><li class="">action</li><li class="">project_id</li><li class="">ip, created_at</li></ul></div></div><p style="margin-top:12px;font-size:.88rem;color:var(--muted)"><span data-i18n="d.rel">관계: members 1—N projects / comments / notices / api_tokens · projects 1—N project_links / comments · members N—M projects (project_likes) · api_tokens 1—N api_audit</span></p></section>
+
+<section class="slide" id="features"><h2><span data-i18n="f.title">핵심 기능</span></h2><div class="grid2"><div class="box"><h3><span data-i18n="f.proj.h">📁 프로젝트 소개</span></h3><p><span data-i18n="f.proj.p">분류·상태·기술 스택·썸네일·마크다운 본문, 링크 종류별 검사(GitHub·Chrome 웹 스토어·Firefox는 해당 사이트 주소만), 검색·정렬·페이지 나누기</span></p></div><div class="box"><h3><span data-i18n="f.md.h">✍️ 마크다운 미리보기</span></h3><p><span data-i18n="f.md.p">글쓰기 화면의 '작성/미리보기' 탭. 브라우저가 따로 변환하지 않고 서버의 같은 변환기에 맡겨 실제 화면과 항상 같고, HTML 태그는 글자로 보이며 위험한 링크는 막습니다.</span></p></div><div class="box"><h3><span data-i18n="f.api.h">🤖 외부 AI API</span></h3><p><span data-i18n="f.api.p">토큰(SHA-256 해시만 저장, 읽기/쓰기, 만료, 폐기)으로 AI가 프로젝트를 올립니다. 기본값은 <b>초안 승인</b>: AI가 올린 글은 비공개이고 사람이 확인해 공개합니다. 삭제 API는 없습니다.</span></p></div><div class="box"><h3><span data-i18n="f.login.h">🔐 Google / GitHub 로그인</span></h3><p><span data-i18n="f.login.p">계정 고유 번호만 저장(이메일·이름 없음), 이메일이 같아도 자동으로 합치지 않음, 로그인 수단이 하나뿐이면 연결 해제 불가, 소셜 전용 계정은 설정에서 비밀번호를 선택적으로 생성.</span></p></div><div class="box"><h3><span data-i18n="f.i18n.h">🌐 일본어 / 한국어 / 영어</span></h3><p><span data-i18n="f.i18n.p">기본은 항상 한국어(브라우저 언어를 따라가지 않음), 메뉴나 <code>?lang=</code>로 전환하고 쿠키에 기억. 화면 문구·분류 이름·입력 검사·오류·알림까지 같은 번역 파일을 쓰며, 세 언어의 키와 자리표시자가 같은지 테스트가 검사합니다.</span></p></div><div class="box"><h3><span data-i18n="f.misc.h">🧰 그 밖에</span></h3><p><span data-i18n="f.misc.p">좋아요(새로고침 없이), 댓글, 관리자 공지(고정), 라이트/다크 모드, 모바일 화면, 링크 미리보기용 메타 태그, 업로드 이미지 형식 검사.</span></p></div></div></section>
+
+<section class="slide" id="security"><h2><span data-i18n="x.title">보안 설계</span></h2><ul class="ck"><li><span data-i18n="x1">비밀번호는 BCrypt 해시로만 저장. 로그인 시도·가입 시도는 IP·아이디별로 횟수를 제한(Caffeine).</span></li><li><span data-i18n="x2">CSRF 보호 켜짐, CSP는 <code>script-src 'self'</code> (인라인 스크립트 없음), <code>form-action 'self'</code>.</span></li><li><span data-i18n="x3">사용자가 쓴 마크다운은 HTML을 글자로 바꾸고(<code>escapeHtml</code>) <code>javascript:</code> 같은 링크를 차단(<code>sanitizeUrls</code>). 미리보기도 같은 변환기를 씁니다.</span></li><li><span data-i18n="x4">API 토큰은 <code>sc_</code> + 무작위 값, 원문은 한 번만 보여 주고 DB에는 SHA-256 해시만. 잘못된 토큰이 반복되면 IP를 잠시 차단, 토큰당 분당 60회·하루 새 글 10개 제한.</span></li><li><span data-i18n="x5">소셜 로그인의 '내 계정에 연결'은 1회용 토큰이 실린 GET으로 시작해, 남이 만든 링크를 누르는 것만으로 연결되는 공격을 막습니다.</span></li><li><span data-i18n="x6">업로드 이미지는 확장자가 아니라 파일 앞부분(매직 바이트)으로 PNG/JPG/GIF/WEBP만 허용, 5MB 제한, 파일 이름은 무작위.</span></li><li><span data-i18n="x7">서버 포트는 <code>127.0.0.1</code>에만 열고 Cloudflare Tunnel로 공개. 비밀 값은 <code>.env</code>에만 두며 저장소에는 키 이름만 있습니다.</span></li></ul></section>
+
+<section class="slide" id="testing"><h2><span data-i18n="q.title">테스트</span></h2><p><span data-i18n="q.p">MockMvc 통합 테스트와 단위 테스트 <b>127개</b>. 로그인·가입·권한(남의 글 수정 불가)·초안이 공개 목록에 새지 않는지·소셜 로그인 분기·언어 전환·미리보기의 HTML 차단까지 시나리오로 검증합니다.</span></p><p><span data-i18n="q.mut"><b>뮤테이션 점검</b>: 중요한 보호 장치(초안 필터, 소유자 확인, CSRF 설정, 연결 확인 값, 비밀번호 덮어쓰기 금지 등)를 일부러 망가뜨려 보고 테스트가 실패하는지 확인한 뒤 되돌렸습니다. '통과하는 테스트'가 아니라 '막아 주는 테스트'인지 확인하기 위해서입니다.</span></p></section>
+
+<section class="slide" id="ops"><h2><span data-i18n="r.title">운영</span></h2><p><span data-i18n="r.p1"><b>배포</b>: <code>docker compose up -d --build app</code> 한 줄. DB 변경은 Flyway가 시작할 때 적용하고, 배포 전에 항상 백업합니다.</span></p><p><span data-i18n="r.p2"><b>백업</b>: DB(mysqldump)와 업로드 이미지를 같은 시각으로 묶어 저장하고, 검증한 뒤 오래된 백업을 정리(최신 3쌍은 항상 보존).</span></p><p><span data-i18n="r.p3"><b>마이그레이션 사례</b>: 계정을 합칠 때 <code>ON DELETE CASCADE</code> 때문에 옛 계정을 먼저 지우면 글이 같이 사라지므로, 한 트랜잭션에서 글·댓글·좋아요·토큰의 주인을 먼저 옮기고 '남은 참조가 없을 때만' 삭제했습니다.</span></p></section>
+
+<section class="slide" id="trouble"><h2><span data-i18n="tr.title">트러블슈팅</span></h2><div class="trouble"><b><span data-i18n="tr1.h">Google 연결 버튼이 Chrome에서 막힘</span></b><p><span data-i18n="tr1.p">CSP <code>form-action 'self'</code>는 폼 전송 뒤 리다이렉트로 외부(Google)로 가는 것도 막습니다. → 연결 시작을 POST가 아니라 1회용 토큰이 실린 <b>GET</b>으로 바꿔 해결(남이 만든 링크로 연결시키는 공격도 함께 방어).</span></p></div><div class="trouble"><b><span data-i18n="tr2.h">앱이 시작되지 않음: 순환 의존</span></b><p><span data-i18n="tr2.p"><code>MemberService → PasswordEncoder(SecurityConfig) → SecurityConfig → 소셜 로그인 핸들러 → MemberService</code>. → <code>PasswordEncoder</code> 빈을 <code>static</code>으로 만들어 SecurityConfig 인스턴스 없이 만들어지게 해서 고리를 끊었습니다.</span></p></div><div class="trouble"><b><span data-i18n="tr3.h">가입 화면이 로그인 화면으로 튕김</span></b><p><span data-i18n="tr3.p">새 경로 <code>/signup/google</code>의 POST를 '로그인 전 허용' 목록에 넣지 않았습니다. 코드 리뷰가 아니라 <b>테스트가 먼저 발견</b>했고, 허용 목록에 추가해 해결했습니다.</span></p></div><div class="trouble"><b><span data-i18n="tr4.h">GitHub가 요구하지 않은 권한을 요청함</span></b><p><span data-i18n="tr4.p">스프링의 GitHub 기본 설정이 <code>read:user</code> scope를 붙이고, 빌더로는 비울 수 없었습니다. → 인가 요청 커스터마이저에서 scope를 비워 '공개 정보의 숫자 ID만' 쓰도록 하고, 테스트로 <code>scope=</code>가 없음을 고정했습니다.</span></p></div><div class="trouble"><b><span data-i18n="tr5.h">오류 메시지가 한국어로만 나옴</span></b><p><span data-i18n="tr5.p">화면 문구만 번역하면 입력 검사·서비스 오류·알림이 남습니다. → 검증 어노테이션은 <code>{키}</code>로, 서비스·컨트롤러는 <code>Msg.get(키)</code>로 같은 번역 파일을 쓰게 바꾸고, 키 누락·자리표시자 불일치를 테스트가 잡도록 했습니다.</span></p></div></section>
+
+<section class="slide" id="ai"><h2><span data-i18n="ai.title">AI 활용 방식 (솔직하게)</span></h2><div class="note"><p><span data-i18n="ai.p1">이 프로젝트는 Java·Spring Boot 입문 단계의 제가 <b>Claude(Claude Code)와 함께 바이브 코딩</b>으로 만들었습니다. 무엇을 만들지, 어떤 방식이 좋을지의 결정과 확인은 제가 하고, 코드 작성은 AI가 많이 맡았습니다.</span></p><p><span data-i18n="ai.p2">그래서 '동작한다'가 아니라 <b>'믿을 수 있는가'</b>를 기준으로 삼았습니다: 자동 테스트, 일부러 망가뜨려 보는 점검, 운영 서버에서의 실제 확인, 배포 전 백업을 거친 것만 완료로 보았습니다.</span></p><p style="margin-bottom:0"><span data-i18n="ai.p3">AI가 만든 코드를 제가 한 줄씩 직접 쓴 것은 아닙니다. 대신 구조(MVC, 보안 체인 분리, 초안 승인)를 설명할 수 있고, 문서·테스트·운영 기록으로 근거를 남기는 것을 학습 목표로 삼았습니다.</span></p></div></section>
+
+<section class="slide" id="closing" style="text-align:center"><h2 style="border:none"><span data-i18n="end.title">봐 주셔서 감사합니다</span></h2><p><span data-i18n="end.p">실제로 운영 중인 사이트에서 위 기능을 모두 확인할 수 있습니다.</span></p><p><a class="card live" style="display:inline-block;padding:12px 28px" href="https://showcase.keibot.net" target="_blank" rel="noopener"><b><span data-i18n="end.btn">라이브 사이트로 →</span></b></a></p></section>
+</main>
+</body>
+</html>
